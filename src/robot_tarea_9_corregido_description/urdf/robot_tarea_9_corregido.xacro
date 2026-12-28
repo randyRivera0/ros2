@@ -67,6 +67,48 @@
   </collision>
 </link>
 
+<link name="cilinder_1">
+  <inertial>
+    <origin xyz="0.0 0.0 0.010000000000000009" rpy="0 0 0"/>
+    <mass value="0.4439070419522376"/>
+    <inertia ixx="0.000115" iyy="0.000115" izz="0.0002" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.1 0.1 -0.06" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_tarea_9_corregido_description)/meshes/cilinder_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.1 0.1 -0.06" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_tarea_9_corregido_description)/meshes/cilinder_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="base_cilinder_1">
+  <inertial>
+    <origin xyz="0.0 0.0 0.0049999999999999906" rpy="0 0 0"/>
+    <mass value="0.38465"/>
+    <inertia ixx="0.00016" iyy="0.00016" izz="0.000314" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.1 0.1 -0.05" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_tarea_9_corregido_description)/meshes/base_cilinder_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.1 0.1 -0.05" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find robot_tarea_9_corregido_description)/meshes/base_cilinder_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
 <joint name="Revolute 3" type="continuous">
   <origin xyz="0.1 -0.2 0.025" rpy="0 0 0"/>
   <parent link="base_link"/>
@@ -79,6 +121,19 @@
   <parent link="base_link"/>
   <child link="right_wheel_1"/>
   <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+<joint name="Revolute 5" type="continuous">
+  <origin xyz="0.0 0.0 0.01" rpy="0 0 0"/>
+  <parent link="base_cilinder_1"/>
+  <child link="cilinder_1"/>
+  <axis xyz="0.0 0.0 1.0"/>
+</joint>
+
+<joint name="Rigid 6" type="fixed">
+  <origin xyz="0.1 -0.1 0.05" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="base_cilinder_1"/>
 </joint>
 
 </robot>
