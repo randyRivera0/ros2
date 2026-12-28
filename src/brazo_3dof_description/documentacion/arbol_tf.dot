@@ -1,0 +1,8 @@
+digraph TF {
+  rankdir=LR;
+  node [shape=box];
+  world -> link_1 [label="base_fija: fixed\nxyz 0 0 0"];
+  link_1 -> link_2 [label="articulacion_1: revolute\nxyz 0 0 1; eje Z"];
+  link_2 -> link_3 [label="articulacion_2: revolute\nxyz 0 0 2; eje Y"];
+  link_3 -> link_4 [label="articulacion_3: revolute\nxyz 0 0 3; eje Y"];
+}

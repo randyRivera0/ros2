@@ -1,0 +1,15 @@
+# Archivos generados por colcon y ROS 2
+/build/
+/install/
+/log/
+
+# Archivos temporales de Python y editores
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+
+# Archivos locales y credenciales
+.env
+.env.*
